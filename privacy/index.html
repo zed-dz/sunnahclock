@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SunnahClock privacy policy</title><style>body{margin:0;background:#F5EFE4;color:#0F1E3D;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2}h2{font-size:20px;margin-top:32px}
+a{color:#0F1E3D}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:14px}
+th,td{border:1px solid #d9cfbd;padding:8px;text-align:left;vertical-align:top}th{background:#efe6d6}
+footer{margin-top:48px;font-size:14px;color:#55607a}</style></head><body><main><h1>SunnahClock privacy policy</h1>
+<p>Last updated: 2 December 2026. Applies to SunnahClock for Android, version 2.0.0 and later.</p>
+<p>SunnahClock is a prayer-time alarm clock and worship companion. It is built to work on your phone, without an account,
+without ads and without tracking. This page says exactly what stays on your phone, what leaves it, and why.</p>
+<h2>1. What stays on your phone</h2>
+<p>Everything below is stored only in the app's private storage on your phone. We never receive it.</p>
+<ul>
+<li>Your alarms, prayer settings, calculation method and the place you chose or that was detected.</li>
+<li>Your exact location. Prayer times, the Qibla, the Hijri date and the classical Arabic hours are calculated on the phone.</li>
+<li>Your prayer log, fasting log, missed-prayer counts, habits, tasks, medicine reminders, wird and memorisation progress,
+  learning progress, notes and bookmarks.</li>
+<li>Period mode and its cycle log.</li>
+<li>Your onboarding answers (goals, minutes a day).</li>
+<li>The last crash report, if the app ever crashed (see section 5).</li>
+</ul>
+<p>Android cloud backup and device-to-device transfer are turned off for SunnahClock. To move your data to a new phone,
+use Settings &gt; Backup and data &gt; Full backup: it makes a file that you save and move yourself.</p>
+<h2>2. What leaves your phone, and only when you use the feature</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What is sent</th>
+<th>Sent to</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake up together (optional)</td>
+<td>A random device id and secret made by the app, the display name you type, your phone number only if you choose to share it, the groups you create or join, the labels and times of the alarms you choose to share, whether you woke up (check-ins), and what you add to a group's shared khatma, dhikr counters or messages.</td>
+<td>Our server (Supabase Edge Function <code>waqt-social</code>, hosted by Supabase)</td>
+<td>So the people in your group see if you woke up for Fajr.</td>
+</tr>
+<tr>
+<td>Mosque times reports (optional)</td>
+<td>The id of the mosque and the prayer / iqama times you report or withdraw, linked to the same random device id.</td>
+<td>Our server (<code>waqt-social</code>)</td>
+<td>So other users near that mosque see shared iqama times.</td>
+</tr>
+<tr>
+<td>Study board of the mutun (optional)</td>
+<td>Your progress entries in a group you joined, linked to the random device id.</td>
+<td>Our server (<code>waqt-social</code>)</td>
+<td>To show the group's board.</td>
+</tr>
+<tr>
+<td>Nearby mosques</td>
+<td>The position to search around, the search radius and the app language (no device id).</td>
+<td>Our server (<code>waqt-places</code>), which asks Google Places. Google receives the request from our server, not from your phone.</td>
+<td>To list mosques around you. The Google key never ships in the app.</td>
+</tr>
+<tr>
+<td>Nearby mosques (open data) and place search</td>
+<td>The search area or the place name you type.</td>
+<td>OpenStreetMap services (Overpass API mirrors, Photon by Komoot)</td>
+<td>Mosques and place names from OpenStreetMap.</td>
+</tr>
+<tr>
+<td>Walking route to a mosque</td>
+<td>Start and end points of the route.</td>
+<td>OSRM routing servers (routing.openstreetmap.de, router.project-osrm.org)</td>
+<td>To draw the walking route you asked for.</td>
+</tr>
+<tr>
+<td>Map</td>
+<td>The map area on screen (as tile requests).</td>
+<td>Google Maps (when available) or OpenFreeMap</td>
+<td>To draw the map.</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>Your position rounded to 2 decimals (about 1 km).</td>
+<td>Open-Meteo (api.open-meteo.com)</td>
+<td>To show the weather card. Only the rounded position is kept in the cache.</td>
+</tr>
+<tr>
+<td>Downloads you start</td>
+<td>The file name of the recitation, adhan or book you download.</td>
+<td>EveryAyah.com, Hisn Muslim, Wikimedia Commons / Internet Archive, the publishers of the mutun editions</td>
+<td>To play or read it offline.</td>
+</tr>
+<tr>
+<td>Webhook (optional, Integrations)</td>
+<td>The prayer name and time at each adhan.</td>
+<td>The web address you typed yourself</td>
+<td>Only if you set it up.</td>
+</tr>
+<tr>
+<td>Support gifts and rating (optional)</td>
+<td>Handled by Google Play. We never see your payment details.</td>
+<td>Google Play Billing, Google Play In-App Review</td>
+<td>One-time gifts and the rating dialog.</td>
+</tr>
+</tbody>
+</table>
+<p>All connections use HTTPS. The automatic location feature uses Google Play services' location provider on the phone;
+the position it returns stays on the phone.</p>
+<h2>3. Background location (optional, off by default)</h2>
+<p>"Update in the background (Always)" in Settings &gt; Location lets SunnahClock check where you are at most every few
+hours while the app is closed, so the adhan, the widget and the status-bar notification follow you when you travel.
+It is off by default and turned on only by you, after an explanation in the app and Android's own permission page.
+The position is used only to calculate prayer times on the phone. It is never sent to our server, never shared and
+never sold.</p>
+<h2>4. What we never do</h2>
+<ul>
+<li>No ads, no advertising id, no analytics, no tracking SDK, no profiling.</li>
+<li>We never sell or rent data. We never share it except with the services listed in section 2, for the reason listed.</li>
+<li>No account, no e-mail address or password is needed.</li>
+</ul>
+<h2>5. Crash reports</h2>
+<p>If SunnahClock closes by itself, the details of the last crash (time, app and Android version, phone model, and the
+technical error lines) are saved on your phone only. Nothing is sent automatically. In Settings &gt; About and help &gt;
+Crash report you can read it, send it with the share sheet (you choose the app and see the text), or delete it.</p>
+<h2>6. Permissions</h2>
+<ul>
+<li>Notifications, exact alarms, full-screen alarm screen, foreground service (playing the adhan and alarm sound),
+  start at boot: so alarms ring on time, also after a restart.</li>
+<li>Location (approximate / precise, and optional background): prayer times, Qibla and nearby mosques.</li>
+<li>Camera (optional): only for the "scan a code to stop the alarm" wake-up task, decoded on the phone.</li>
+<li>Calendar (optional): to write prayer times into a calendar you choose.</li>
+<li>Do Not Disturb access (optional): to silence the phone at prayer times if you ask for it.</li>
+<li>Display over other apps (optional): the floating tasbeeh counter.</li>
+<li>Accessibility service (optional, "Pray first"): reads only the package name of the app in front, on the phone,
+  to show a reminder before an app you chose. It does not read screen content, typing or passwords, and sends nothing.</li>
+</ul>
+<h2>7. Deleting your data</h2>
+<ul>
+<li>Data on the phone: uninstall the app, or clear its storage in Android settings.</li>
+<li>Data on our server (Wake up together, mosque reports, study board): Settings &gt; Backup and data &gt; Delete my account
+  removes at once your device record, profile, group memberships, shared alarms, check-ins, mosque reports and study
+  board entries. Parts you added to a group's shared khatma or dhikr counter stay for the group, without your name.</li>
+</ul>
+<h2>8. Children</h2>
+<p>SunnahClock is a general-audience app and is not designed for children under 13. It has no ads and collects no
+data for advertising.</p>
+<h2>9. Changes and contact</h2>
+<p>If this policy changes, the new version is published at the same address with a new date.
+Questions: write to brand.orchestrate@gmail.com (also shown on the app's Google Play page).</p><footer>SunnahClock &middot; Contact: <a href="mailto:brand.orchestrate@gmail.com">brand.orchestrate@gmail.com</a></footer></main></body></html>
